@@ -68,6 +68,13 @@ services:
     ports:
       - "9094:9094"   # EXTERNAL ONLY
 
+  kafka-init:
+    build: ./kafka
+    container_name: kafka-init
+    depends_on:
+      - kafka
+    restart: "no"
+
   logstash:
     image: docker.elastic.co/logstash/logstash:${ELASTIC_VERSION}
     container_name: logstash
